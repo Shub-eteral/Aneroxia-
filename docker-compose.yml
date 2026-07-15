@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: serenity-db
+    environment:
+      POSTGRES_DB: wellness_db
+      POSTGRES_USER: wellness
+      POSTGRES_PASSWORD: wellness_secure_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wellness -d wellness_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: serenity-redis
+    command: redis-server --requirepass redis_secure_pass
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: serenity-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: wellness
+      RABBITMQ_DEFAULT_PASS: rabbitmq_secure_pass
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  backend:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    container_name: serenity-backend
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://wellness:wellness_secure_pass@postgres:5432/wellness_db
+      - REDIS_URL=redis://:redis_secure_pass@redis:6379/0
+      - RABBITMQ_URL=amqp://wellness:rabbitmq_secure_pass@rabbitmq:5672/wellness
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+
+volumes:
+  pgdata:
+  redisdata:

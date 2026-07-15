@@ -1,0 +1,7 @@
+{
+  "name": "@wellness/shared-config",
+  "version": "1.0.0",
+  "exports": {
+    "./tsconfig": "./tsconfig.json"
+  }
+}
