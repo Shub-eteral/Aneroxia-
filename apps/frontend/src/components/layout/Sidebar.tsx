@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MessageSquare, BookOpen, Smile, Sparkles, Wind, Shield, Settings, LogOut, Heart } from 'lucide-react';
+import { MessageSquare, BookOpen, Smile, Sparkles, Wind, Shield, Settings, LogOut, Heart, Users, Brain, Anchor } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore';
 
 export const Sidebar = () => {
@@ -11,12 +11,17 @@ export const Sidebar = () => {
 
   const links = [
     { href: '/companion', label: 'AI Companion', icon: MessageSquare },
+    { href: '/sanctuary-chat', label: 'Peer Support', icon: Users },
     { href: '/journal', label: 'Journal', icon: BookOpen },
     { href: '/mood', label: 'Mood Log', icon: Smile },
     { href: '/insights', label: 'Insights', icon: Sparkles },
     { href: '/breathing', label: 'Breathing', icon: Wind },
+    { href: '/grounding', label: 'Sensory Grounding', icon: Anchor },
+    { href: '/memory', label: 'AI Memory Privacy', icon: Brain },
     { href: '/wisdom', label: 'Wisdom Library', icon: Shield },
   ];
+
+
 
   return (
     <aside className="w-64 glass border-r border-white/5 flex flex-col justify-between h-screen fixed left-0 top-0 p-6 z-20">

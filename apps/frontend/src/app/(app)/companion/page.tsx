@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { GlassCard } from '../../../components/ui/GlassCard';
 import { CompanionAvatar } from '../../../components/companion/CompanionAvatar';
 import { Send, Sparkles } from 'lucide-react';
+import { VoiceReflectionPlayer } from '../../../components/voice/VoiceReflectionPlayer';
 import { useAuthStore } from '../../../stores/authStore';
 
 interface Message {
@@ -11,6 +12,7 @@ interface Message {
 }
 
 export default function CompanionPage() {
+
   const token = useAuthStore(state => state.token);
   const userName = useAuthStore(state => state.userName);
   
@@ -69,6 +71,10 @@ export default function CompanionPage() {
     setCompanionState('listening');
   };
 
+  const handleVoiceTranscribe = (transcribedText: string) => {
+    setInput(transcribedText);
+  };
+
   return (
     <div className="flex-1 flex flex-col justify-between max-h-[85vh]">
       {/* Top Profile Header */}
@@ -104,22 +110,25 @@ export default function CompanionPage() {
         <div ref={chatEndRef} />
       </div>
 
-      {/* Input Form */}
-      <form onSubmit={handleSend} className="relative">
-        <input 
-          type="text" 
-          value={input} 
-          onChange={(e) => setInput(e.target.value)} 
-          placeholder="Speak from the heart..." 
-          className="w-full glass-input px-6 py-4.5 rounded-full pr-16 text-sm font-light"
-        />
-        <button 
-          type="submit" 
-          className="absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/30 flex items-center justify-center text-purple-300 transition-all"
-        >
-          <Send className="w-4 h-4" />
-        </button>
+      {/* Input Form with Voice Button */}
+      <form onSubmit={handleSend} className="relative flex items-center gap-3">
+        <VoiceReflectionPlayer onTranscribe={handleVoiceTranscribe} />
+        <div className="relative flex-1">
+          <input 
+            type="text" 
+            value={input} 
+            onChange={(e) => setInput(e.target.value)} 
+            placeholder="Speak or type from the heart..." 
+            className="w-full glass-input px-6 py-[18px] rounded-full pr-16 text-sm font-light"
+          />
+          <button 
+            type="submit" 
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/30 flex items-center justify-center text-purple-300 transition-all"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </div>
       </form>
     </div>
   );
-}
+}

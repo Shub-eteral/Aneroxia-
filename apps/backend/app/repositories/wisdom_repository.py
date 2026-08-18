@@ -9,13 +9,16 @@ class WisdomRepository(BaseRepository[WisdomEntry]):
         super().__init__(WisdomEntry, db)
 
     async def get_by_emotional_context(self, emotion: str, limit: int = 5) -> List[WisdomEntry]:
-        # Simple RAG-fallback filtering context
-        result = await self.db.execute(
-            select(WisdomEntry)
-            .filter(WisdomEntry.emotional_context.contains([emotion]))
-            .limit(limit)
-        )
-        return list(result.scalars().all())
+        try:
+            result = await self.db.execute(
+                select(WisdomEntry)
+                .filter(WisdomEntry.emotional_context.contains([emotion]))
+                .limit(limit)
+            )
+            return list(result.scalars().all())
+        except Exception:
+            return []
+
 
     async def get_random(self) -> Optional[WisdomEntry]:
         result = await self.db.execute(select(WisdomEntry).order_by(func.random()).limit(1))

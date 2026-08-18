@@ -10,3 +10,6 @@ from app.models.anonymous_session import AnonymousSession
 from app.models.favorite_connection import FavoriteConnection
 from app.models.breathing_session import BreathingSession
 from app.models.safety_event import SafetyEvent
+from app.models.anonymous_connection import AnonymousConnection
+from app.models.chat_message import ChatMessage
+

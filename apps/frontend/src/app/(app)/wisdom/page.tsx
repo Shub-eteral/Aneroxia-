@@ -69,7 +69,7 @@ export default function WisdomPage() {
           wisdoms.map(w => (
             <GlassCard key={w.id} className="flex flex-col justify-between min-h-[180px]">
               <p className="text-sm font-light text-gray-200 italic leading-relaxed mb-6">
-                "{w.text}"
+                &ldquo;{w.text}&rdquo;
               </p>
               <div className="flex justify-between items-center text-xs text-gray-500 font-light">
                 <span>{w.author || 'Anonymous'}</span>

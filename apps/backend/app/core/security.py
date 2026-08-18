@@ -5,13 +5,23 @@ from datetime import datetime, timedelta, timezone
 from app.config import settings
 from app.exceptions import AuthError
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import os
+import hashlib
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    salt = os.urandom(16)
+    pwd_hash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)
+    return salt.hex() + ":" + pwd_hash.hex()
 
 def verify_password(password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(password, hashed_password)
+    try:
+        salt_hex, hash_hex = hashed_password.split(":")
+        salt = bytes.fromhex(salt_hex)
+        pwd_hash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)
+        return pwd_hash.hex() == hash_hex
+    except Exception:
+        return False
+
 
 def create_access_token(data: dict, expires_delta: timedelta = None) -> str:
     to_encode = data.copy()

@@ -13,17 +13,17 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://:redis_secure_pass@localhost:6379/0"
     RABBITMQ_URL: str = "amqp://wellness:rabbitmq_secure_pass@localhost:5672/wellness"
     
-    JWT_SECRET_KEY: str = "your-super-secret-jwt-key-min-64-chars-change-in-production"
+    JWT_SECRET_KEY: str = "your-super-secret-jwt-key-min-64-chars-change-in-production-please"
     JWT_ALGORITHM: str = "HS256"
-    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 30
     
     ENCRYPTION_KEY: str = "your-32-byte-aes-key-base64-encoded"
-    ENCRYPTION_SALT: str = "your-encryption-salt"
+    ENCRYPTION_SALT: str = "serenity-default-salt-changeme"
     
-    OPENAI_API_KEY: str = "sk-your-openai-api-key"
+    OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o"
-    OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
+    OPENAI_FAST_MODEL: str = "gpt-4o-mini"
     
     ML_SERVICE_URL: str = "http://localhost:8001"
     ML_SERVICE_API_KEY: str = "your-ml-service-internal-key"

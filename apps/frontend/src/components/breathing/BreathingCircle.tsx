@@ -1,35 +1,39 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+
+type Phase = 'Inhale' | 'Hold' | 'Exhale' | 'Rest';
+
+const PHASE_SEQUENCE: Phase[] = ['Inhale', 'Hold', 'Exhale', 'Rest'];
+const PHASE_DURATION: Record<Phase, number> = {
+  Inhale: 4,
+  Hold: 4,
+  Exhale: 4,
+  Rest: 2,
+};
 
 export const BreathingCircle: React.FC = () => {
-  const [phase, setPhase] = useState<'Inhale' | 'Hold' | 'Exhale' | 'Rest'>('Inhale');
-  const [counter, setCounter] = useState(4);
+  const [phase, setPhase] = useState<Phase>('Inhale');
+  const [counter, setCounter] = useState(PHASE_DURATION['Inhale']);
+  // Use refs to avoid stale closures inside the interval callback
+  const phaseRef = useRef<Phase>('Inhale');
+  const counterRef = useRef(PHASE_DURATION['Inhale']);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCounter((prev) => {
-        if (prev <= 1) {
-          // Switch phase
-          if (phase === 'Inhale') {
-            setPhase('Hold');
-            return 4;
-          } else if (phase === 'Hold') {
-            setPhase('Exhale');
-            return 4;
-          } else if (phase === 'Exhale') {
-            setPhase('Rest');
-            return 4;
-          } else {
-            setPhase('Inhale');
-            return 4;
-          }
-        }
-        return prev - 1;
-      });
+      counterRef.current -= 1;
+      if (counterRef.current <= 0) {
+        // Advance to next phase
+        const currentIndex = PHASE_SEQUENCE.indexOf(phaseRef.current);
+        const nextPhase = PHASE_SEQUENCE[(currentIndex + 1) % PHASE_SEQUENCE.length];
+        counterRef.current = PHASE_DURATION[nextPhase];
+        phaseRef.current = nextPhase;
+        setPhase(nextPhase);
+      }
+      setCounter(counterRef.current);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [phase]);
+  }, []); // Empty deps — runs once, refs prevent stale captures
 
   const getCircleSizeClass = () => {
     switch (phase) {

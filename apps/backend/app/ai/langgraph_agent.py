@@ -31,7 +31,9 @@ from app.ai.emotion.emotion_classifier import EmotionClassifier, EmotionResult
 from app.ai.memory.memory_manager import MemoryManager
 from app.ai.prompts.system_prompts import SERENITY_SYSTEM_PROMPT
 from app.ai.wisdom.wisdom_retriever import WisdomRetriever
-from app.core.config import settings
+
+from openai import OpenAI
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +41,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # State Schema
 # ---------------------------------------------------------------------------
-
+client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
 class AgentState(TypedDict):
     """Full state object threaded through every node in the graph."""
@@ -340,6 +342,9 @@ class GraphNodes:
 
         try:
             response = await self._llm.ainvoke(messages)
+            print("\n========== OPENAI RESPONSE ==========")
+            print(response.content)
+            print("=====================================\n")
             return {
                 "final_response": response.content,
                 "messages": [AIMessage(content=response.content)],

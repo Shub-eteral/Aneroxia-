@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from app.config import settings
 
@@ -19,7 +20,7 @@ class EncryptionService:
     def encrypt(self, plaintext: str) -> str:
         if not plaintext:
             return ""
-        nonce = AESGCM.generate_nonce()
+        nonce = os.urandom(12)  # 96-bit nonce for AES-GCM
         ciphertext = self.aesgcm.encrypt(nonce, plaintext.encode(), None)
         return base64.b64encode(nonce + ciphertext).decode('utf-8')
 

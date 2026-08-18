@@ -25,7 +25,7 @@ export const CompanionAvatar: React.FC<CompanionAvatarProps> = ({ state = 'idle'
       
       {/* Core glowing sphere */}
       <div className="relative w-16 h-16 rounded-full bg-gradient-to-tr from-purple-600 via-indigo-500 to-purple-400 border border-white/20 shadow-2xl flex items-center justify-center">
-        <div className="w-12 h-12 rounded-full bg-white/10 blur-xs" />
+        <div className="w-12 h-12 rounded-full bg-white/10 blur-sm" />
       </div>
     </div>
   );
