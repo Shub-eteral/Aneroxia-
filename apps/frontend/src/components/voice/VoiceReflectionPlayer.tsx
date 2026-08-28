@@ -30,15 +30,15 @@ export const VoiceReflectionPlayer: React.FC<VoiceReflectionPlayerProps> = ({ on
         type="button"
         onClick={toggleRecording}
         disabled={loading}
-        className={`p-3 rounded-full border transition-all ${
+        className={`p-3 rounded-full border transition-all shadow-sm ${
           isRecording
-            ? 'bg-rose-500/20 text-rose-300 border-rose-500/50 animate-pulse'
-            : 'glass text-purple-300 border-white/10 hover:bg-white/10'
+            ? 'bg-rose-50 text-rose-700 border-rose-300 animate-pulse'
+            : 'glass text-sage-700 border-sage-200 hover:bg-sage-50'
         }`}
         title={isRecording ? 'Stop Recording' : 'Voice Reflection (Whisper STT)'}
       >
         {loading ? (
-          <Loader2 className="w-4 h-4 animate-spin" />
+          <Loader2 className="w-4 h-4 animate-spin text-sage-600" />
         ) : isRecording ? (
           <MicOff className="w-4 h-4" />
         ) : (

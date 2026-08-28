@@ -7,9 +7,39 @@ from app.models.chat_message import ChatMessage
 from app.core.encryption import encryption_service
 from app.exceptions import AppError
 
+from datetime import datetime, timedelta, timezone
+from app.models.user import User
+
 class ConnectionService:
     def __init__(self, db: AsyncSession):
         self.repo = ConnectionRepository(db)
+        self.db = db
+
+    async def get_user_subscription_status(self, user_id: uuid.UUID) -> dict:
+        from app.repositories.user_repository import UserRepository
+        user_repo = UserRepository(self.db)
+        user = await user_repo.get_by_id(user_id)
+        
+        now = datetime.now(timezone.utc)
+        seven_days_ago = now - timedelta(days=7)
+        used_this_week = await self.repo.count_user_connections_since(user_id, seven_days_ago)
+
+        is_pro = False
+        if user and user.subscription_tier == "pro":
+            if not user.subscription_expires_at or user.subscription_expires_at.replace(tzinfo=timezone.utc) > now:
+                is_pro = True
+
+        limit = 3
+        remaining = 9999 if is_pro else max(0, limit - used_this_week)
+
+        return {
+            "tier": "pro" if is_pro else "free",
+            "is_unlimited": is_pro,
+            "weekly_limit": limit if not is_pro else None,
+            "used_this_week": used_this_week,
+            "remaining_this_week": remaining,
+            "expires_at": user.subscription_expires_at.isoformat() if user and user.subscription_expires_at else None
+        }
 
     async def match_or_create(self, user_id: uuid.UUID, emotion_tag: str) -> dict:
         # Check if user already has an active connection/waiting session
@@ -21,6 +51,14 @@ class ConnectionService:
                 "emotion_tag": existing.emotion_tag,
                 "is_initiator": existing.user_a_id == user_id
             }
+
+        # Check quota for non-pro users
+        sub_status = await self.get_user_subscription_status(user_id)
+        if not sub_status["is_unlimited"] and sub_status["remaining_this_week"] <= 0:
+            raise AppError(
+                "You have reached your 3 free peer interactions for this week. Upgrade to Serenity Pro ($4/month) for unlimited connections.",
+                status_code=402
+            )
 
         # Try to find a waiting peer with matching emotion_tag
         waiting_conn = await self.repo.get_waiting_connection(emotion_tag, user_id)
@@ -111,5 +149,5 @@ class ConnectionService:
             raise AppError("Unauthorized action", status_code=403)
 
         conn.status = "ended"
-        await self.repo.create(conn)
+        await self.repo.db.flush()
         return {"status": "ended", "connection_id": str(conn.id)}

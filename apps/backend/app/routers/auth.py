@@ -8,24 +8,29 @@ import uuid
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
+from typing import Optional
+
 class UserRegister(BaseModel):
-    email: EmailStr
+    email: str
     password: str
-    preferred_name: str
+    preferred_name: Optional[str] = "Friend"
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 async def register(data: UserRegister, db: AsyncSession = Depends(get_db)):
     auth_service = AuthService(db)
-    return await auth_service.register(data.email, data.password, data.preferred_name)
+    clean_email = data.email.strip().lower()
+    clean_name = (data.preferred_name or "Friend").strip()
+    return await auth_service.register(clean_email, data.password, clean_name)
 
 @router.post("/login")
 async def login(data: UserLogin, db: AsyncSession = Depends(get_db)):
     auth_service = AuthService(db)
-    return await auth_service.login(data.email, data.password)
+    clean_email = data.email.strip().lower()
+    return await auth_service.login(clean_email, data.password)
 
 @router.post("/login/anonymous")
 async def login_anonymous(db: AsyncSession = Depends(get_db)):

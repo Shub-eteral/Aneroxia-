@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 from prometheus_fastapi_instrumentator import Instrumentator
 from app.config import settings
 from app.exceptions import AppError
-from app.routers import auth, journal, mood, wisdom, websocket, connections, safety, memory, admin, insights
+from app.routers import auth, journal, mood, wisdom, websocket, connections, safety, memory, admin, insights, subscription
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -33,6 +33,7 @@ app.include_router(journal.router, prefix="/api/v1")
 app.include_router(mood.router, prefix="/api/v1")
 app.include_router(wisdom.router, prefix="/api/v1")
 app.include_router(connections.router, prefix="/api/v1")
+app.include_router(subscription.router, prefix="/api/v1")
 app.include_router(safety.router, prefix="/api/v1")
 app.include_router(memory.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")

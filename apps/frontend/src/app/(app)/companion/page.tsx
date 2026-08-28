@@ -78,13 +78,13 @@ export default function CompanionPage() {
   return (
     <div className="flex-1 flex flex-col justify-between max-h-[85vh]">
       {/* Top Profile Header */}
-      <div className="flex items-center space-x-6 mb-8">
+      <div className="flex items-center space-x-5 mb-6 bg-white/70 backdrop-blur-md p-4 rounded-3xl border border-sage-200/50 shadow-sm">
         <CompanionAvatar state={companionState} />
         <div>
-          <h2 className="text-xl font-light">Serenity</h2>
-          <p className="text-xs text-gray-400 font-light flex items-center mt-1">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400 mr-1.5" />
-            AI emotional companion • Listening style: Gentle
+          <h2 className="text-xl font-normal text-sage-950">Serenity</h2>
+          <p className="text-xs text-sage-600 font-light flex items-center mt-1">
+            <Sparkles className="w-3.5 h-3.5 text-sage-600 mr-1.5" />
+            AI emotional sanctuary companion • Non-judgmental presence
           </p>
         </div>
       </div>
@@ -97,13 +97,13 @@ export default function CompanionPage() {
             className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div 
-              className={`max-w-md p-4 rounded-3xl text-sm font-light leading-relaxed ${
+              className={`max-w-md p-4.5 rounded-3xl text-sm font-light leading-relaxed shadow-sm ${
                 m.role === 'user'
-                  ? 'bg-purple-600/30 text-purple-100 rounded-br-none border border-purple-500/20'
-                  : 'glass text-gray-200 rounded-bl-none'
+                  ? 'bg-sage-600 text-white rounded-br-none shadow-sage-600/10'
+                  : 'glass bg-white/95 text-sage-900 border-sage-200/70 rounded-bl-none'
               }`}
             >
-              {m.content || <span className="animate-pulse">Thinking...</span>}
+              {m.content || <span className="animate-pulse text-sage-500">Reflecting with care...</span>}
             </div>
           </div>
         ))}
@@ -119,11 +119,11 @@ export default function CompanionPage() {
             value={input} 
             onChange={(e) => setInput(e.target.value)} 
             placeholder="Speak or type from the heart..." 
-            className="w-full glass-input px-6 py-[18px] rounded-full pr-16 text-sm font-light"
+            className="w-full glass-input px-6 py-[18px] rounded-full pr-16 text-sm font-light text-sage-900 shadow-sm"
           />
           <button 
             type="submit" 
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/30 flex items-center justify-center text-purple-300 transition-all"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-sage-600 hover:bg-sage-700 text-white flex items-center justify-center transition-all shadow-md shadow-sage-600/20"
           >
             <Send className="w-4 h-4" />
           </button>

@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --background: #0B071E;
-  --foreground: #F3F1F9;
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --border: rgba(255, 255, 255, 0.08);
+  --background: #F7F9F6;
+  --foreground: #1E2B23;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --border: rgba(99, 140, 114, 0.18);
 }
 
 body {
@@ -16,24 +16,49 @@ body {
   overflow-x: hidden;
 }
 
-/* Glassmorphism custom classes */
+/* Glassmorphism custom classes - Peaceful Milk Glass with delicate Sage contour */
 .glass {
-  background: rgba(15, 10, 30, 0.4);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(99, 140, 114, 0.16);
+  box-shadow: 0 10px 30px -5px rgba(46, 74, 58, 0.05), 0 2px 6px -1px rgba(46, 74, 58, 0.03);
 }
 
 .glass-input {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--foreground);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(99, 140, 114, 0.22);
+  color: #1E2B23;
   transition: all 0.3s ease;
 }
 
+.glass-input::placeholder {
+  color: #7A9386;
+  font-weight: 300;
+}
+
 .glass-input:focus {
-  border-color: #8B5CF6;
-  background: rgba(255, 255, 255, 0.06);
+  border-color: #638C72;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(99, 140, 114, 0.15);
   outline: none;
+}
+
+/* Calming custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(99, 140, 114, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 140, 114, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 140, 114, 0.35);
 }

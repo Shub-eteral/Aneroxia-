@@ -8,24 +8,28 @@ export const EnvironmentBackground: React.FC = () => {
   const getBackgroundStyles = () => {
     switch (environment) {
       case 'rain':
-        return 'from-[#0F1424] via-[#090C16] to-[#04050A]';
+        return 'from-[#F0F5F2] via-[#E4ECE7] to-[#D5E2DA]';
       case 'ocean':
-        return 'from-[#081B2B] via-[#040D16] to-[#02060A]';
+        return 'from-[#EFF6F4] via-[#DEECE7] to-[#CEE2DB]';
       case 'mountain':
-        return 'from-[#171E2B] via-[#0C1018] to-[#06080C]';
+        return 'from-[#F5F7F4] via-[#E8ECE6] to-[#DBE2D9]';
       case 'night-sky':
-        return 'from-[#06060F] via-[#03030A] to-[#010103]';
+        return 'from-[#EBF2EC] via-[#DCE7DE] to-[#CFDED2]';
       case 'forest':
       default:
-        return 'from-[#0E1B15] via-[#060D0A] to-[#030605]';
+        return 'from-[#F4F8F5] via-[#E7F0E9] to-[#D9E6DC]';
     }
   };
 
   return (
     <div className={`fixed inset-0 bg-gradient-to-b ${getBackgroundStyles()} transition-all duration-1000 -z-50`}>
-      {/* Floating particles background effect */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.1),rgba(255,255,255,0))] pointer-events-none" />
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926')] bg-repeat" />
+      {/* Gentle organic ambient light orbs */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-sage-300/25 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-eucalyptus/20 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-sage-200/30 blur-3xl pointer-events-none" />
+      
+      {/* Subtle organic texture */}
+      <div className="absolute inset-0 opacity-[0.015] pointer-events-none bg-[radial-gradient(#4E715B_1px,transparent_1px)] [background-size:20px_20px]" />
     </div>
   );
 };

@@ -24,6 +24,10 @@ class User(Base, TimestampMixin):
     apple_id = Column(String, unique=True, index=True, nullable=True)
     
     last_login_at = Column(DateTime(timezone=True), nullable=True)
+    
+    # Monetization & Subscription
+    subscription_tier = Column(String, default="free", nullable=False) # 'free' | 'pro'
+    subscription_expires_at = Column(DateTime(timezone=True), nullable=True)
 
     profile = relationship("EmotionalProfile", back_populates="user", uselist=False)
     journals = relationship("JournalEntry", back_populates="user")

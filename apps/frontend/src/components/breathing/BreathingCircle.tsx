@@ -38,14 +38,14 @@ export const BreathingCircle: React.FC = () => {
   const getCircleSizeClass = () => {
     switch (phase) {
       case 'Inhale':
-        return 'scale-125 bg-blue-500/20 border-blue-400/50';
+        return 'scale-125 bg-sage-300/30 border-sage-500/60 shadow-lg shadow-sage-500/10';
       case 'Hold':
-        return 'scale-125 bg-purple-500/20 border-purple-400/50';
+        return 'scale-125 bg-eucalyptus/30 border-eucalyptus/60 shadow-lg shadow-eucalyptus/10';
       case 'Exhale':
-        return 'scale-90 bg-emerald-500/20 border-emerald-400/50';
+        return 'scale-90 bg-sage-200/40 border-sage-400/50';
       case 'Rest':
       default:
-        return 'scale-100 bg-purple-500/10 border-purple-500/20';
+        return 'scale-100 bg-sage-100/40 border-sage-300/40';
     }
   };
 
@@ -56,12 +56,12 @@ export const BreathingCircle: React.FC = () => {
         <div className={`absolute w-48 h-48 rounded-full border-2 transition-all duration-[4000ms] ease-in-out ${getCircleSizeClass()}`} />
         
         {/* Core circle */}
-        <div className="relative w-36 h-36 rounded-full glass border border-white/10 flex flex-col items-center justify-center text-center">
-          <span className="text-xs font-light text-purple-300 tracking-widest uppercase mb-1">{phase}</span>
-          <span className="text-4xl font-extralight">{counter}</span>
+        <div className="relative w-36 h-36 rounded-full glass border border-sage-300/50 flex flex-col items-center justify-center text-center shadow-sm">
+          <span className="text-xs font-normal text-sage-700 tracking-widest uppercase mb-1">{phase}</span>
+          <span className="text-4xl font-light text-sage-900">{counter}</span>
         </div>
       </div>
-      <p className="text-gray-400 font-light text-center max-w-xs text-sm">
+      <p className="text-sage-700 font-light text-center max-w-xs text-sm">
         {phase === 'Inhale' && 'Fill your lungs gently with fresh air.'}
         {phase === 'Hold' && 'Stillness. Feel the calmness in your chest.'}
         {phase === 'Exhale' && 'Release everything. Let all tension drop.'}

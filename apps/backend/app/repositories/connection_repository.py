@@ -56,3 +56,20 @@ class ConnectionRepository(BaseRepository[AnonymousConnection]):
             .limit(limit)
         )
         return list(result.scalars().all())
+
+    async def count_user_connections_since(self, user_id: uuid.UUID, since_datetime) -> int:
+        from sqlalchemy import func
+        result = await self.db.execute(
+            select(func.count(AnonymousConnection.id))
+            .filter(
+                and_(
+                    or_(
+                        AnonymousConnection.user_a_id == user_id,
+                        AnonymousConnection.user_b_id == user_id
+                    ),
+                    AnonymousConnection.created_at >= since_datetime
+                )
+            )
+        )
+        return result.scalar() or 0
+

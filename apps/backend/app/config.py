@@ -1,7 +1,9 @@
+from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
-from typing import List
 
 class Settings(BaseSettings):
+    model_config = ConfigDict(env_file=".env", extra="ignore")
+
     NODE_ENV: str = "development"
     APP_NAME: str = "Serenity"
     API_URL: str = "http://localhost:8000"
@@ -30,9 +32,5 @@ class Settings(BaseSettings):
     
     VOICE_SERVICE_URL: str = "http://localhost:8002"
     VOICE_SERVICE_API_KEY: str = "your-voice-service-internal-key"
-
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
 
 settings = Settings()
